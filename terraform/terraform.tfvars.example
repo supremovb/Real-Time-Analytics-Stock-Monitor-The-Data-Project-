@@ -1,0 +1,7 @@
+# Example tfvars — copy to terraform.tfvars and fill in values.
+# DO NOT commit terraform.tfvars to version control.
+
+upstash_email   = ""
+upstash_api_key = ""
+upstash_region  = "us-east-1"
+project_name    = "stock-monitor"

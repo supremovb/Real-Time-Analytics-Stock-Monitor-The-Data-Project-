@@ -1,0 +1,119 @@
+.card {
+  background: linear-gradient(180deg, rgba(36, 40, 54, 0.95), rgba(26, 29, 41, 0.96));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent, var(--border));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--accent, var(--text-secondary));
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+}
+
+.card:hover::before,
+.card:focus-visible::before,
+.selected::before {
+  opacity: 1;
+}
+
+.selected {
+  border-color: var(--accent, var(--green));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.symbol {
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: var(--font-mono);
+}
+
+.name {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.change {
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.arrow {
+  font-size: 0.7rem;
+}
+
+.changeAbs {
+  font-weight: 400;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.positive {
+  color: var(--green);
+}
+
+.negative {
+  color: var(--red);
+}
+
+.rangeTrack {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.rangeFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent, var(--green)), rgba(255, 255, 255, 0.7));
+  border-radius: 999px;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
